@@ -43,7 +43,7 @@ set(LIBIGL_XML OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   libigl
   GIT_REPOSITORY https://github.com/libigl/libigl.git
-  GIT_TAG e33eadbf85ed7475f023d22b337f5129c70c7fc6
+  GIT_TAG f68f01c23ac82351e2543ce8c529b6d4c89fdf16
   GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(libigl)
 

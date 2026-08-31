@@ -161,7 +161,6 @@ int main(int argc, char ** argv)
     igl::copyleft::progressive_hulls_cost_and_placement(e, V, F, E, EMAP, EF, EI, cost, p);
   };
 
-  std::vector<igl::decimate_pre_post_collapse_callbacks_decorator> decorators;
   igl::decimate_pre_collapse_callback pre_collapse;
   igl::decimate_post_collapse_callback post_collapse;
   igl::decimate_trivial_callbacks(pre_collapse, post_collapse);
