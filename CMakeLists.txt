@@ -47,6 +47,15 @@ FetchContent_Declare(
   GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(libigl)
 
+# --- mesh corpus for fixture mining and mesh-level regression --------------
+FetchContent_Declare(
+  libigl_tests_data
+  GIT_REPOSITORY https://github.com/libigl/libigl-tests-data
+  GIT_TAG 19cedf96d70702d8b3a83eb27934780c542356fe
+  GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(libigl_tests_data)
+set(FIXED_DIM_QP_BENCH_MESH_DIR "${libigl_tests_data_SOURCE_DIR}" CACHE PATH "" FORCE)
+
 # --- Catch2: for the accuracy-comparison unit/differential tests -----------
 FetchContent_Declare(
   catch2
@@ -57,4 +66,5 @@ FetchContent_MakeAvailable(catch2)
 list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
 
 enable_testing()
+add_subdirectory(src)
 add_subdirectory(tests)

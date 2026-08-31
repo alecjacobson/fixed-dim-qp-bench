@@ -1,0 +1,13 @@
+FIXED_DIM_QP_FIXTURE 1
+dim 3
+q -0 -18 -18
+options eps_rank 1.0000000000000001e-09 eps_feasible 1e-08 eps_kkt 9.9999999999999995e-08 eps_outward 0 seed 1 max_planes 0
+planes 8
+1 0 -0 0.5
+0 1 0 0
+1 -0 0 0.5
+0 -0 1 0
+-1 0 0 0.5
+-1 0 0 0.5
+0 1 0 0
+0 0 1 0

@@ -7,6 +7,8 @@ target_link_libraries(fixed_dim_qp_bench_tests PRIVATE
   igl_copyleft::core
   Catch2::Catch2WithMain)
 target_include_directories(fixed_dim_qp_bench_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(fixed_dim_qp_bench_tests PRIVATE
+  FIXED_DIM_QP_BENCH_FIXTURE_DIR="${CMAKE_SOURCE_DIR}/fixtures")
 
 include(CTest)
 include(Catch)
