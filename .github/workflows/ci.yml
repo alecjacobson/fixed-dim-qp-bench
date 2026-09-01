@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build-and-test:
@@ -18,3 +19,28 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  # Heavier sweep (full mesh corpus decimation + perf benchmark), on demand
+  # only -- not run on every push, per the design spec's suggestion to keep
+  # these as nightly/manual jobs rather than blocking normal CI.
+  full-sweep:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j2
+
+      - name: Mesh regression sweep
+        run: |
+          D=build/_deps/libigl_tests_data-src
+          ./build/src/mesh_regression \
+            "$D/cube.off" "$D/TinyTorus.obj" "$D/decimated-knight.obj" \
+            "$D/bunny_small.off" "$D/fertility.off" "$D/cheburashka.off"
+
+      - name: Performance benchmark
+        run: ./build/src/bench_performance fixtures/mined 500
